@@ -263,7 +263,7 @@ class ClassificationEvaluator(object):
                 else:
                     predict_label_ids = []
                     predict_label_idx = np.argsort(-prob_np)
-                    for j in range(0, top_k):
+                    for j in range(min(top_k, len(predict_label_idx))):
                         if prob_np[predict_label_idx[j]] > threshold:
                             predict_label_ids.append(predict_label_idx[j])
 
