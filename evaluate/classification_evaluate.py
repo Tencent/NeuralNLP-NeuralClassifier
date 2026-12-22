@@ -128,10 +128,10 @@ class ClassificationEvaluator(object):
             fscore_dict[self.MACRO_AVERAGE] += fscore_dict[label_name]
         num_label_eval = len(id_to_label_map) - len(other_label)
 
-        precision_dict[self.MACRO_AVERAGE] = \
-            precision_dict[self.MACRO_AVERAGE] / num_label_eval
-        recall_dict[self.MACRO_AVERAGE] = \
-            recall_dict[self.MACRO_AVERAGE] / num_label_eval
+        # A level can consist entirely of excluded labels.
+        if num_label_eval:
+            precision_dict[self.MACRO_AVERAGE] /= num_label_eval
+            recall_dict[self.MACRO_AVERAGE] /= num_label_eval
         fscore_dict[self.MACRO_AVERAGE] = 0 \
             if (recall_dict[self.MACRO_AVERAGE] +
                 precision_dict[self.MACRO_AVERAGE]) == 0 else \
